@@ -24,8 +24,6 @@ pub fn readfile(io: Io, filename: []const u8) !void {
     const reader = &file_reader.interface;
 
     while (reader.takeByte()) |byte| {
-        // std.debug.print("{x} ", .{byte});
-        // std.debug.print("{}{} ", .{ byte / 16, byte % 16 });
         std.debug.print("{any} ", .{u8ashex(byte)});
         std.debug.print("{c} ", .{byte});
         std.debug.print("\n", .{});
